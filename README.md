@@ -1,4 +1,6 @@
-# Testes web da loja oficial do Flamengo
+# loja-fla
+
+## Testes web da loja oficial do Flamengo
 
 Testes automatizados da loja em `https://www.flamengo.com.br/loja`, usando Playwright, Cucumber e Page Objects.
 
