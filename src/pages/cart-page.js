@@ -12,9 +12,7 @@ export class CartPage {
   }
 
   async getItemText(productName) {
-    const item = this.dialog.locator('article').filter({
-      has: this.page.getByRole('img', { name: productName, exact: true }),
-    });
+    const item = this.dialog.locator('article').filter({ hasText: productName });
     await item.waitFor({ state: 'visible' });
     return item.innerText();
   }
