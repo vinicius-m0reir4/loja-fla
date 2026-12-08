@@ -11,7 +11,7 @@ const product = {
 };
 
 const baseUrl = 'https://www.flamengo.com.br';
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: process.env.HEADLESS !== 'false' });
 const context = await browser.newContext({
   recordVideo: { dir: path.resolve('videos/.raw'), size: { width: 1280, height: 720 } },
 });

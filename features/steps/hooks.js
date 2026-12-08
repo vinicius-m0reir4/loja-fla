@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 setDefaultTimeout(60_000);
 
 Before(async function () {
-  this.browser = await chromium.launch({ headless: true });
+  this.browser = await chromium.launch({ headless: process.env.HEADLESS !== 'false' });
   this.context = await this.browser.newContext({
     recordVideo: { dir: path.resolve('videos/.raw'), size: { width: 1280, height: 720 } },
   });
