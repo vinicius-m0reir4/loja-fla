@@ -1,0 +1,4 @@
+node_modules/
+videos/.raw/
+.playwright-mcp/
+npm-debug.log*

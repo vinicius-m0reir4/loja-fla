@@ -1,0 +1,14 @@
+{
+  "name": "flamengo-web-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:smoke": "node scripts/smoke.js",
+    "test:bdd": "cucumber-js --import features/steps/hooks.js --import features/steps/store.steps.js"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.2.0",
+    "playwright": "^1.56.1"
+  }
+}
