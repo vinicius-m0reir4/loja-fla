@@ -5,6 +5,9 @@ export class CartPage {
   }
 
   async waitUntilVisible() {
+    if (!(await this.dialog.isVisible())) {
+      await this.page.getByRole('button', { name: 'Carrinho', exact: true }).click();
+    }
     await this.dialog.waitFor({ state: 'visible' });
   }
 

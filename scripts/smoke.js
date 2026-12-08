@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { CartPage } from '../src/pages/cart-page.js';
+import { ProductPage } from '../src/pages/product-page.js';
 
 const product = {
   name: 'Manto Flamengo Jogo 1 Adidas 2026',
@@ -11,37 +13,26 @@ const product = {
 };
 
 const baseUrl = 'https://www.flamengo.com.br';
-const browser = await chromium.launch({ headless: process.env.HEADLESS !== 'false' });
+const browser = await chromium.launch({ headless: false });
 const context = await browser.newContext({
   recordVideo: { dir: path.resolve('videos/.raw'), size: { width: 1280, height: 720 } },
 });
 const page = await context.newPage();
 
 try {
-  await page.goto(`${baseUrl}${product.url}`, { waitUntil: 'domcontentloaded' });
-
-  const summary = page.getByRole('complementary', {
-    name: `Resumo de compra de ${product.name}`,
-  });
-  await summary.waitFor({ state: 'visible' });
+  const productPage = new ProductPage(page, product.name);
+  await productPage.open(`${baseUrl}${product.url}`);
 
   const normalize = (text) => text.replace(/\s+/g, ' ').trim().toLocaleLowerCase('pt-BR');
-  const productDetails = normalize(await summary.innerText());
+  const productDetails = normalize(await productPage.getSummaryText());
   assert.ok(productDetails.includes(normalize(product.name)), 'Nome do produto não encontrado na página');
   assert.ok(productDetails.includes(normalize(product.price)), 'Preço do produto não encontrado na página');
 
-  const sizeButton = summary.getByRole('button', { name: product.size, exact: true });
-  await sizeButton.click();
-  await summary
-    .getByRole('button', { name: `Adicionar ${product.name} ao carrinho` })
-    .click();
+  await productPage.addToCart(product.size);
 
-  const cart = page.getByRole('dialog', { name: 'CARRINHO' });
-  await cart.waitFor({ state: 'visible' });
-  const item = cart.locator('article').filter({
-    has: page.getByRole('img', { name: product.name, exact: true }),
-  });
-  const cartDetails = normalize(await item.innerText());
+  const cartPage = new CartPage(page);
+  await cartPage.waitUntilVisible();
+  const cartDetails = normalize(await cartPage.getItemText(product.name));
   assert.ok(cartDetails.includes(normalize(product.name)), 'Nome do produto não encontrado no carrinho');
   assert.ok(cartDetails.includes(normalize(product.price)), 'Preço do produto não encontrado no carrinho');
 

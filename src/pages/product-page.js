@@ -18,8 +18,14 @@ export class ProductPage {
 
   async addToCart(size) {
     await this.summary.getByRole('button', { name: size, exact: true }).click();
-    await this.summary
-      .getByRole('button', { name: `Adicionar ${this.productName} ao carrinho` })
-      .click();
+    const addButton = this.summary.getByRole('button', {
+      name: `Adicionar ${this.productName} ao carrinho`,
+      exact: true,
+    });
+    await addButton.click();
+    await this.page.waitForFunction(
+      (button) => button.getAttribute('aria-busy') !== 'true',
+      await addButton.elementHandle(),
+    );
   }
 }
