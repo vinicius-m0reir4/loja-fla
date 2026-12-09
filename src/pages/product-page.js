@@ -23,9 +23,6 @@ export class ProductPage {
       exact: true,
     });
     await addButton.click();
-    await this.page.waitForFunction(
-      (button) => button.getAttribute('aria-busy') !== 'true',
-      await addButton.elementHandle(),
-    );
+    await this.page.getByRole('dialog', { name: 'CARRINHO' }).waitFor({ state: 'visible' });
   }
 }
