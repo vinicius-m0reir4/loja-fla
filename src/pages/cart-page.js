@@ -6,7 +6,10 @@ export class CartPage {
 
   async waitUntilVisible() {
     if (!(await this.dialog.isVisible())) {
-      await this.page.getByRole('button', { name: 'Carrinho', exact: true }).click();
+      const cartButton = this.page.getByRole('button', { name: 'Carrinho', exact: true });
+      if ((await cartButton.getAttribute('aria-expanded')) !== 'true') {
+        await cartButton.click();
+      }
     }
     await this.dialog.waitFor({ state: 'visible' });
   }
